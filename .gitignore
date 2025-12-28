@@ -1,1 +1,5 @@
 script.sh
+backend/node_modules
+.env
+
+/generated/prisma
