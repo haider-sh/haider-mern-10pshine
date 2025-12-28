@@ -1,0 +1,1 @@
+## Note-taking app using the MERN Stack for the 10P Shine Internship Program.
