@@ -1,4 +1,5 @@
 script.sh
 node_modules
+generated
 ../frontend/node_modules/
 .env
