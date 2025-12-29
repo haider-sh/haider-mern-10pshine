@@ -5,7 +5,7 @@ import dotenv from "dotenv";
 dotenv.config("../.env");
 
 const adapter = new PrismaPg({
-    connectionString: process.env.CLOUD_DATABASE_URL
+    connectionString: process.env.DATABASE_URL
 });
 
 const prisma = new PrismaClient({ adapter });

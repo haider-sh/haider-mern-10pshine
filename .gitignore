@@ -2,3 +2,4 @@ script.sh
 frontend/node_modules/
 backend/node_modules/
 backend/generated/
+backend/.env
