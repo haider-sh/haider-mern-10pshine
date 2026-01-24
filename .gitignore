@@ -1,5 +1,5 @@
 script.sh
-backend/node_modules
-.env
-
+backend/node_modules/
 backend/generated/
+frontend/node_modules/
+backend/.env
