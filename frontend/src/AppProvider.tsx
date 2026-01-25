@@ -6,6 +6,7 @@ import { useState } from "react";
 function AppProvider() {
   const router = createBrowserRouter(routes);
 
+  const [showSideBar, setShowSideBar] = useState(false);
   const [loggedIn, setLoggedIn] = useState(Boolean(getToken()));
   const [user, setUser] = useState(JSON.parse(localStorage.getItem("user")!));
   const [notes, setNotes] = useState([]);
@@ -41,6 +42,8 @@ function AppProvider() {
         logUserOut,
         notes,
         setNotes,
+        showSideBar, 
+        setShowSideBar
       }}
     >
       <RouterProvider router={router} />

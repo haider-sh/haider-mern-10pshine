@@ -10,4 +10,6 @@ export const AppContext = createContext({
   logUserOut: () => {},
   notes: [],
   setNotes: (notes: []) => {},
+  showSideBar: false,
+  setShowSideBar: (status: boolean) => {}
 });

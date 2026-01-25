@@ -3,7 +3,7 @@ import { Outlet, Navigate } from "react-router-dom";
 import { AppContext } from "./AppContext";
 
 const PrivateRoutes = () => {
-  let { loggedIn } = useContext(AppContext);
+  const { loggedIn } = useContext(AppContext);
   const isAuthenticated = loggedIn;
   return isAuthenticated ? <Outlet /> : <Navigate to="/login" />;
 };
