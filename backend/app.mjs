@@ -3,7 +3,7 @@ import dotenv from "dotenv";
 import morgan from "morgan";
 import cors from "cors";
 import UserRouter from "./routes/user.routes.js";
-// import NotesRouter from "./routes/notes.routes.js";
+import NotesRouter from "./routes/note.routes.js";
 
 dotenv.config({ path: "./.env" });
 
@@ -15,7 +15,7 @@ app.use(express.json());
 app.use(cors());
 
 app.use("/", UserRouter);
-// app.use("/notes", NotesRouter);
+app.use("/notes", NotesRouter);
 
 const PORT = process.env.PORT || 8080;
 
