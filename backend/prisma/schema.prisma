@@ -18,8 +18,8 @@ model User {
   username   String   @unique
   password   String
   created_at DateTime @default(now())
-
-  notes Note[]
+  secret     String   @default("")
+  notes      Note[]
 }
 
 model Note {

@@ -5,7 +5,7 @@ import dotenv from "dotenv";
 dotenv.config("../.env");
 
 const adapter = new PrismaPg({
-    connectionString: process.env.CLOUD_DATABASE_URL
+    connectionString: process.env.DATABASE_URL
 });
 
 const prisma = new PrismaClient({ adapter });
@@ -51,8 +51,114 @@ async function createNewUser(id, username, password) {
     return user;
 }
 
+async function getUserNotes(user_id, search) {
+    const where = {
+        user_id,
+        is_deleted: false
+    };
+
+    if (search) {
+        where.title = {
+            contains: search,
+            mode: "insensitive"
+        }
+    }
+
+    const notes = await prisma.note.findMany({
+        where,
+        include: {
+            author: {
+                select: {
+                    id: true,
+                    username: true
+                }
+            }
+        }
+    });
+
+    return notes;
+}
+
+async function createUserNote(note) {
+    const addedNote = await prisma.note.create({
+        data: {
+            ...note
+        },
+        include: {
+            author: {
+                select: {
+                    id: true,
+                    username: true
+                }
+            }
+        }
+    });
+
+    return addedNote;
+}
+
+async function updateUserNote(note) {
+    const updateNote = await prisma.note.update({
+        data: {
+            ...note
+        },
+        where: {
+            id: note.id
+        },
+        include: {
+            author: {
+                select: {
+                    id: true,
+                    username: true
+                }
+            }
+        }
+    });
+
+    return updatedNote;
+}
+
+async function setUserNoteAsComplete(id) {
+    const note = await prisma.note.update({
+        data: {
+            status: "COMPLETED"
+        },
+        where: {
+            id
+        },
+        include: {
+            author: {
+                select: {
+                    id: true,
+                    username: true
+                }
+            }
+        }
+    });
+
+    return note;
+}
+
+async function deleteUserNote(id) {
+    const note = await prisma.note.update({
+        data: {
+            is_deleted: true
+        },
+        where: {
+            id
+        }
+    });
+
+    return note;
+}
+
 export {
     getUserById,
     getUserByUsername,
-    createNewUser
+    createNewUser,
+    getUserNotes,
+    updateUserNote,
+    createUserNote,
+    deleteUserNote,
+    setUserNoteAsComplete
 }
