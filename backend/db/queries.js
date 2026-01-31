@@ -32,7 +32,21 @@ async function getUserByUsername(username) {
         select: {
             id: true,
             username: true,
-            password: true
+            password: true,
+            email: true
+        }
+    });
+
+    return user;
+}
+
+async function updateUserPassword(id, password) {
+    const user = await prisma.user.update({
+        data: {        
+            password,
+        },
+        where: {
+            id
         }
     });
 
@@ -159,6 +173,7 @@ export {
     getUserById,
     getUserByUsername,
     createNewUser,
+    updateUserPassword,
     getUserNotes,
     updateUserNote,
     createUserNote,

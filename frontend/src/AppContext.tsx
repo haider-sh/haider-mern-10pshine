@@ -28,5 +28,5 @@ export const AppContext = createContext<AppContextValue>({
   setNotes: () => {},
   showSideBar: false,
   setShowSideBar: () => {},
-  getToken: () => undefined,
+  getToken: () => "",
 });
