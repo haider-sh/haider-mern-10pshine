@@ -21,7 +21,7 @@ function PasswordReset() {
         setError("Passwords do not match.");
       } else {
         const response = await fetch(
-          "http://localhost:8080/resetPassword",
+          `${import.meta.env.VITE_API_URL}/resetPassword`,
           {
             method: "POST",
             headers: {
