@@ -7,30 +7,25 @@ datasource db {
   provider = "postgresql"
 }
 
-enum Status {
-  COMPLETED
-  PENDING
-  OVERDUE
-}
-
 model User {
   id         String   @id
   username   String   @unique
   password   String
   created_at DateTime @default(now())
-  secret     String   @default("")
+  email      String   @default("")
   notes      Note[]
 }
 
 model Note {
-  id          String   @id
-  user_id     String
-  content     String
-  title       String
-  status      Status   @default(PENDING)
-  is_deleted  Boolean  @default(false)
-  complete_by DateTime @default(now())
-  created_at  DateTime @default(now())
+  id           String   @id
+  user_id      String
+  content      String
+  title        String
+  is_completed Boolean  @default(false)
+  is_deleted   Boolean  @default(false)
+  complete_by  DateTime @default(now())
+  created_at   DateTime @default(now())
+  updated_at   DateTime @default(now()) @updatedAt
 
   author User @relation(fields: [user_id], references: [id])
 }

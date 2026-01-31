@@ -2,9 +2,9 @@ export interface NoteData {
   id: string,
   title: string,
   content: string,
-  status: string,
-  created_at: Date,
-  due_date: Date,
+  is_completed: boolean,
+  created_at: string,
+  due_date: string,
   author: {
     id: string,
     username: string,    

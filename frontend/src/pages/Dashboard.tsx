@@ -1,62 +1,83 @@
 import { CirclePlus, CircleUserRound, Menu, Search } from "lucide-react";
 import Note from "../components/Note";
-import { useContext, useState } from "react";
+import {
+  useContext,
+  useState,
+  type KeyboardEvent,
+} from "react";
 import { AppContext } from "../AppContext";
 import type { NoteData } from "../types";
 import EditDialog from "../components/EditDialog";
 import NoteDialog from "../components/NoteDialog";
-
-const dummyNotes: NoteData[] = [
-  {
-    id: "1",
-    title: "Project Planning",
-    content: "Outline the main objectives and timeline for Q1",
-    status: "in-progress",
-    created_at: new Date("2024-01-15"),
-    due_date: new Date("2024-02-01"),
-    author: {
-      id: "u1",
-      username: "haider"
-    }
-  },
-  {
-    id: "2",
-    title: "Code Review Notes",
-    content: "Review pull requests and provide feedback to team members. Review pull requests and provide feedback to team members.",
-    status: "pending",
-    created_at: new Date("2024-01-20"),
-    due_date: new Date("2024-01-25"),
-    author: {
-      id: "u1",
-      username: "haider"
-    }
-  },
-  {
-    id: "3",
-    title: "Database Schema",
-    content: "Design and implement the new database schema for user management",
-    status: "completed",
-    created_at: new Date("2024-01-10"),
-    due_date: new Date("2024-01-18"),
-    author: {
-      id: "u1",
-      username: "haider"
-    }
-  }
-];
+import { useEffect } from "react";
 
 function Home() {
-  const { showSideBar, setShowSideBar } = useContext(AppContext);
+  const { user, notes, setNotes, showSideBar, setShowSideBar, getToken, logUserOut } =
+    useContext(AppContext);
 
-  const [notes, setNotes] = useState<NoteData[]>(dummyNotes);
   const [note, setNote] = useState<NoteData | null>(null);
   const [showPopup, setShowPopup] = useState(false);
+  const [error, setError] = useState("");
+  const [search, setSearch] = useState("");
   const [showNotePopup, setShowNotePopup] = useState(false);
+  const [showButton, setShowButton] = useState(false);
 
+  useEffect(() => {
+    const fetchNotes = async () => {
+      try {
+        const response = await fetch("http://localhost:8080/notes", {
+          headers: {
+            Authorization: `Bearer ${getToken()}`,
+          },
+        });
+        const { notes, success, message } = await response.json();
+
+        if (!success) {
+          setError(message);
+          return;
+        }
+        setNotes(notes);
+        setError("");
+      } catch (error) {
+        console.error("Failed to fetch notes:", error);
+      }
+    };
+
+    fetchNotes();
+  }, []);
+
+  const searchNotes = async (e: KeyboardEvent) => {
+    try {
+      if (e.code !== "Enter") {
+        return;
+      }
+
+      const response = await fetch(
+        `http://localhost:8080/notes?search=${search}`,
+        {
+          headers: {
+            Authorization: `Bearer ${getToken()}`,
+          },
+        },
+      );
+      const { notes, success, message } = await response.json();
+
+      if (!success) {
+        setError(message);
+        return;
+      }
+      setNotes(notes);
+      setError("");
+    } catch (error) {
+      console.error("Failed to fetch notes:", error);
+    }
+  };
   return (
     <div className="flex flex-col items-center w-full h-full text-(--color-text) ">
       {showPopup && <EditDialog note={note} setShowPopup={setShowPopup} />}
-      {showNotePopup && <NoteDialog note={note} setShowPopup={setShowNotePopup} />}
+      {showNotePopup && (
+        <NoteDialog note={note} setShowPopup={setShowNotePopup} />
+      )}
       <div className="flex items-center w-full justify-between grow-0 basis-1 p-3 bg-(--color-bg-secondary)">
         <div className="flex items-center w-8/10 gap-3">
           <div
@@ -70,34 +91,54 @@ function Home() {
             type="text"
             className=" border-none w-full outline-none "
             placeholder="Search"
+            onChange={(e) => setSearch(e.target.value)}
+            onKeyUp={searchNotes}
           />
         </div>
-        <div className="flex gap-3">
+        <button
+          onClick={() => setShowButton(!showButton)}
+          className="flex gap-3 cursor-pointer"
+        >
           <CircleUserRound color="gray" />
           <div className="max-[1000px]:hidden text-[gray] font-semibold">
-            haider
+              {user.username}
           </div>
-        </div>
+        </button>
+        {showButton && (
+          <button onClick={logUserOut} className="flex justify-center w-[120px] border-1 border-(--color-border) text-(--color-text) absolute top-12 bg-(--color-bg-secondary) hover:bg-(--color-accent-hover) cursor-pointer p-3 right-1">
+            Log out
+          </button>
+        )}
       </div>
       <div className="flex w-full h-full flex-col overflow-y-auto ">
         <div className="flex w-full p-5 justify-between">
           <div className="font-bold text-[24px]">Your Notes</div>
-          <button onClick={() => setShowPopup(true)} className="flex gap-3 items-center cursor-pointer">
+          <button
+            onClick={() => {
+              setNote(null);
+              setShowPopup(true);
+            }}
+            className="flex gap-3 items-center cursor-pointer"
+          >
             <CirclePlus />
             Add new note
           </button>
         </div>
         <div className="flex w-full flex-wrap flex-1 gap-4  p-5">
-          {
-            notes?.map(note => (
+          {error && (
+            <div className="flex w-full text-[18px] font-bold text-(--color-text)">
+              {error}
+            </div>
+          )}
+          {!error &&
+            notes?.map((note) => (
               <Note
-              note={note}
-              setShowPopup={setShowPopup}
-              setShowNotePopup={setShowNotePopup}
-              setNote={setNote}
+                note={note}
+                setShowPopup={setShowPopup}
+                setShowNotePopup={setShowNotePopup}
+                setNote={setNote}
               />
-            ))
-          }
+            ))}
         </div>
       </div>
     </div>

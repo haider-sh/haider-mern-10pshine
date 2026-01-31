@@ -6,9 +6,10 @@ function parseNote(note) {
         id: note.id,
         title: note.title,
         content: note.content,
-        status: note.status,
+        is_completed: note.is_completed,
         created_at: note.created_at,
-        due_date: note.due_date,
+        updated_at: note.updated_at,
+        due_date: note.complete_by,
         author: {
             id: note.author.id,
             username: note.author.username,
@@ -45,8 +46,9 @@ async function getNotes(req, res) {
 async function createNote(req, res) {
     try {
         const { note } = req.body;
+        const { id } = req.user;
 
-        const addedNote = await createUserNote({ id: uuidv4(), ...note });
+        const addedNote = await createUserNote({ id: uuidv4(), ...note, user_id: id });
 
         if (!addedNote) {
             return res.status(400).json({
@@ -132,8 +134,7 @@ async function deleteNote(req, res) {
         }
 
         return res.status(200).json({
-            success: true,
-            note: parseNote(note)
+            success: true
         });
     } catch (error) {
         return res.status(500).json({
