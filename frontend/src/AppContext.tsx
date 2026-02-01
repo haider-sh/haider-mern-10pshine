@@ -1,10 +1,10 @@
 import { createContext } from "react";
-import type { NoteData } from "./types";
+import type { NoteData, User } from "./types";
 
 type AppContextValue = {
-  saveUser: (user: { id: string; username: string }) => void;
-  user: { id: string; username: string };
-  setUser: (user: { id: string; username: string }) => void;
+  saveUser: (user: User) => void;
+  user: User;
+  setUser: (user: User) => void;
   saveJwtToken: (token: string) => void;
   loggedIn: boolean;
   setLoggedIn: (loggedIn: boolean) => void;
@@ -18,7 +18,7 @@ type AppContextValue = {
 
 export const AppContext = createContext<AppContextValue>({
   saveUser: () => undefined,
-  user: { id: "", username: "" },
+  user: { id: "", username: "", email: "" },
   setUser: () => {},
   saveJwtToken: () => undefined,
   loggedIn: false,

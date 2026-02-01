@@ -3,7 +3,7 @@ import jwt from "jsonwebtoken";
 import passport from "../config/auth.config.js";
 import dotenv from "dotenv";
 import { body, validationResult } from "express-validator";
-import { createNewUser, getUserById, getUserByUsername, updateUserPassword, } from "../db/queries.js";
+import { changeUserInfo, createNewUser, getUserById, getUserByUsername, updateUserPassword, } from "../db/queries.js";
 import { v4 as uuidv4 } from "uuid";
 import { transporter } from "../config/gmail.config.js";
 
@@ -72,7 +72,7 @@ async function login(req, res, next) {
 
         return res.status(200).json({
             success: true,
-            user: { id: user.id, name: user.name, profile_pic: user.profile_pic, username: user.username },
+            user: { id: user.id, email: user.email, username: user.username },
             token
         });
     })(req, res, next);
@@ -141,10 +141,62 @@ async function resetPassword(req, res) {
     }
 }
 
+async function updateAccountInfo(req, res) {
+    try {
+        let { username, email, currPassword, newPassword, confirmPassword } = req.body;
+        let { id } = req.user;
+
+        const user = await getUserById(id);
+
+        if (currPassword && newPassword && confirmPassword) {
+            let match = await bcrypt.compare(currPassword, user.password);
+            if (!match) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Incorrect current password."
+                });
+            }
+
+            if (newPassword !== confirmPassword) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Passwords do not match."
+                });
+            }
+
+            newPassword = await bcrypt.hash(newPassword, 10);
+        }
+
+        let updatedUser = { username, email };
+        if (newPassword) updatedUser.password = newPassword;
+
+        const result = await changeUserInfo(id, updatedUser);
+        if (!result) {
+            return res.status(400).json({
+                success: false,
+                message: "Couldn't change account info."
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Account info updated successfully.",
+            user: { id: result.id, email: result.email, username: result.username }
+        });
+    } catch (e) {
+        return res.status(500).json({
+            success: false,
+            message: e.message
+        });
+    }
+}
+
+
 export {
     validateUser,
     register,
     login,
     sendResetPasswordEmail,
-    resetPassword
+    resetPassword,
+    updateAccountInfo
 }

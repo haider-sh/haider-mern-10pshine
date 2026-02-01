@@ -18,6 +18,7 @@ async function getUserById(id) {
         select: {
             id: true,
             username: true,
+            password: true
         }
     });
 
@@ -42,7 +43,7 @@ async function getUserByUsername(username) {
 
 async function updateUserPassword(id, password) {
     const user = await prisma.user.update({
-        data: {        
+        data: {
             password,
         },
         where: {
@@ -72,10 +73,20 @@ async function getUserNotes(user_id, search) {
     };
 
     if (search) {
-        where.title = {
-            contains: search,
-            mode: "insensitive"
-        }
+        where.OR = [
+            {
+                title: {
+                    contains: search,
+                    mode: "insensitive"
+                }
+            },
+            {
+                content: {
+                    contains: search,
+                    mode: "insensitive"
+                }
+            }
+        ]
     }
 
     const notes = await prisma.note.findMany({
@@ -169,6 +180,20 @@ async function deleteUserNote(id) {
     return note;
 }
 
+async function changeUserInfo(id, updatedUser) {
+
+    const user = await prisma.user.update({
+        data: {
+            ...updatedUser
+        },
+        where: {
+            id
+        }
+    });
+
+    return user;
+}
+
 export {
     getUserById,
     getUserByUsername,
@@ -178,5 +203,6 @@ export {
     updateUserNote,
     createUserNote,
     deleteUserNote,
-    setUserNoteAsComplete
+    setUserNoteAsComplete,
+    changeUserInfo
 }
