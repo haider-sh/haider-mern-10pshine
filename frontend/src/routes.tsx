@@ -1,6 +1,7 @@
-import App from "./App.js";
+import App from "./App.tsx";
 import Home from "./pages/Dashboard.tsx";
 import Login from "./pages/Login.js";
+import Profile from "./pages/Profile.tsx";
 import PasswordReset from "./pages/ResetPassword.tsx";
 import Signup from "./pages/Signup.js";
 import PrivateRoutes from "./PrivateRoutes.tsx";
@@ -16,6 +17,10 @@ const routes = [
                     {
                         index: true,
                         element: <Home />
+                    },
+                    {
+                        path: "/profile",
+                        element: <Profile />
                     },                
                 ]
             },

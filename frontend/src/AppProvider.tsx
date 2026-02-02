@@ -2,7 +2,7 @@ import routes from "./routes.tsx";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { AppContext } from "./AppContext.tsx";
 import { useState } from "react";
-import type { NoteData } from "./types.ts";
+import type { NoteData, User } from "./types.ts";
 
 function AppProvider() {
   const router = createBrowserRouter(routes);
@@ -16,7 +16,7 @@ function AppProvider() {
     localStorage.setItem("token", token);
   }
 
-  function saveUser(user: { username: string; id: string }): undefined {
+  function saveUser(user: User): undefined {
     localStorage.setItem("user", JSON.stringify(user));
   }
 

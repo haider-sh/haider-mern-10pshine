@@ -6,6 +6,8 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
-    allowedHosts: ["nonappellate-rhetorically-ceola.ngrok-free.app"]
+    host: "0.0.0.0",
+    port: 5173,
+    allowedHosts: ["nonappellate-rhetorically-ceola.ngrok-free.app"],
   }
 });

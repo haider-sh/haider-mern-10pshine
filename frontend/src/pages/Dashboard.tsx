@@ -84,7 +84,7 @@ function Home() {
       <div className="flex items-center w-full justify-between grow-0 basis-1 p-3 bg-(--color-bg-secondary)">
         <div className="flex items-center w-8/10 gap-3">
           <div
-            className={`${!showSideBar ? "max-[500px]:flex" : "hidden"} min-[500px]:hidden`}
+            className={`hidden max-[500px]:flex mt-2 min-[500px]:hidden`}
             onClick={() => setShowSideBar(!showSideBar)}
           >
             <Menu color="gray" size="30" />
@@ -139,6 +139,7 @@ function Home() {
           {!error &&
             notes?.map((note) => (
               <Note
+                key={note.id}
                 note={note}
                 setShowPopup={setShowPopup}
                 setShowNotePopup={setShowNotePopup}
