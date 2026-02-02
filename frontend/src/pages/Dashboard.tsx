@@ -1,10 +1,6 @@
 import { CirclePlus, CircleUserRound, Menu, Search } from "lucide-react";
 import Note from "../components/Note";
-import {
-  useContext,
-  useState,
-  type KeyboardEvent,
-} from "react";
+import { useContext, useState, type KeyboardEvent } from "react";
 import { AppContext } from "../AppContext";
 import type { NoteData } from "../types";
 import EditDialog from "../components/EditDialog";
@@ -12,8 +8,15 @@ import NoteDialog from "../components/NoteDialog";
 import { useEffect } from "react";
 
 function Home() {
-  const { user, notes, setNotes, showSideBar, setShowSideBar, getToken, logUserOut } =
-    useContext(AppContext);
+  const {
+    user,
+    notes,
+    setNotes,
+    showSideBar,
+    setShowSideBar,
+    getToken,
+    logUserOut,
+  } = useContext(AppContext);
 
   const [note, setNote] = useState<NoteData | null>(null);
   const [showPopup, setShowPopup] = useState(false);
@@ -25,7 +28,7 @@ function Home() {
   useEffect(() => {
     const fetchNotes = async () => {
       try {
-        const response = await fetch("http://localhost:8080/notes", {
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/notes`, {
           headers: {
             Authorization: `Bearer ${getToken()}`,
           },
@@ -53,7 +56,7 @@ function Home() {
       }
 
       const response = await fetch(
-        `http://localhost:8080/notes?search=${search}`,
+        `${import.meta.env.VITE_API_URL}/notes?search=${search}`,
         {
           headers: {
             Authorization: `Bearer ${getToken()}`,
@@ -101,11 +104,14 @@ function Home() {
         >
           <CircleUserRound color="gray" />
           <div className="max-[1000px]:hidden text-[gray] font-semibold">
-              {user.username}
+            {user.username}
           </div>
         </button>
         {showButton && (
-          <button onClick={logUserOut} className="flex justify-center w-[120px] border-1 border-(--color-border) text-(--color-text) absolute top-12 bg-(--color-bg-secondary) hover:bg-(--color-accent-hover) cursor-pointer p-3 right-1">
+          <button
+            onClick={logUserOut}
+            className="flex justify-center w-[120px] border-1 border-(--color-border) text-(--color-text) absolute top-12 bg-(--color-bg-secondary) hover:bg-(--color-accent-hover) cursor-pointer p-3 right-1"
+          >
             Log out
           </button>
         )}

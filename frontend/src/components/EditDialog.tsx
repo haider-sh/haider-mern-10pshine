@@ -31,7 +31,7 @@ function EditDialog({
         return;
       }
       setLoading(true);
-      let fetchStr = "http://localhost:8080/notes/";
+      let fetchStr = "${import.meta.env.VITE_API_URL}/notes/";
       let body: {
         note: {
           title: string;
@@ -42,7 +42,7 @@ function EditDialog({
       } = { note: { title, content, complete_by: new Date(date) } };
 
       if (note) {
-        fetchStr = `http://localhost:8080/notes/edit/${note.id}`;
+        fetchStr = `${import.meta.env.VITE_API_URL}/notes/edit/${note.id}`;
         body = { note: { ...body.note, is_completed: status } };
       }
 
