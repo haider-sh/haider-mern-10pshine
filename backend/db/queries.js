@@ -73,6 +73,9 @@ async function getUserNotes(user_id, search) {
                     username: true
                 }
             }
+        },
+        orderBy: {
+            updated_at: "desc"
         }
     });
 
@@ -98,7 +101,7 @@ async function createUserNote(note) {
 }
 
 async function updateUserNote(note) {
-    const updateNote = await prisma.note.update({
+    const updatedNote = await prisma.note.update({
         data: {
             ...note
         },

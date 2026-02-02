@@ -2,6 +2,7 @@ import routes from "./routes.tsx";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { AppContext } from "./AppContext.tsx";
 import { useState } from "react";
+import type { NoteData } from "./types.ts";
 
 function AppProvider() {
   const router = createBrowserRouter(routes);
@@ -9,13 +10,13 @@ function AppProvider() {
   const [showSideBar, setShowSideBar] = useState(false);
   const [loggedIn, setLoggedIn] = useState(Boolean(getToken()));
   const [user, setUser] = useState(JSON.parse(localStorage.getItem("user")!));
-  const [notes, setNotes] = useState([]);
+  const [notes, setNotes] = useState<NoteData[]>([]);
 
-  function saveJwtToken(token: string) : undefined {
+  function saveJwtToken(token: string): undefined {
     localStorage.setItem("token", token);
   }
 
-  function saveUser(user: { username: string; id: string }) : undefined {
+  function saveUser(user: { username: string; id: string }): undefined {
     localStorage.setItem("user", JSON.stringify(user));
   }
 
@@ -23,7 +24,7 @@ function AppProvider() {
     return localStorage.getItem("token");
   }
 
-  function logUserOut() {
+  async function logUserOut() {
     setLoggedIn(false);
     setUser(null);
     localStorage.removeItem("user");
@@ -37,13 +38,14 @@ function AppProvider() {
         user,
         setUser,
         saveJwtToken,
+        getToken,
         loggedIn,
         setLoggedIn,
         logUserOut,
         notes,
         setNotes,
-        showSideBar, 
-        setShowSideBar
+        showSideBar,
+        setShowSideBar,
       }}
     >
       <RouterProvider router={router} />
