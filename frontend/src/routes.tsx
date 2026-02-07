@@ -1,9 +1,9 @@
 import App from "./App.tsx";
 import Home from "./pages/Dashboard.tsx";
-import Login from "./pages/Login.js";
+import Login from "./pages/Login.tsx";
 import Profile from "./pages/Profile.tsx";
 import PasswordReset from "./pages/ResetPassword.tsx";
-import Signup from "./pages/Signup.js";
+import Signup from "./pages/Signup.tsx";
 import PrivateRoutes from "./PrivateRoutes.tsx";
 
 const routes = [

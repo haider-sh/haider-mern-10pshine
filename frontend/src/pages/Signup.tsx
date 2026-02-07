@@ -1,5 +1,4 @@
 import { useState, type MouseEvent } from "react";
-import "../index.css";
 import { useNavigate } from "react-router-dom";
 
 function Signup() {
@@ -16,14 +15,14 @@ function Signup() {
 
     if (!email || !username || !password || !confirmPassword) {
       setError("All fields are required.");
-    } else if (!(/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(email))) {
+    } else if (!/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(email)) {
       setError("Please enter a valid email address.");
     } else if (password !== confirmPassword) {
       setError("Passwords do not match.");
     } else {
       setError("");
 
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/signup`, {
+      const response = await fetch(`localhost:8080/signup`, {
         method: "POST",
         headers: {
           Accept: "application/json",
@@ -94,13 +93,18 @@ function Signup() {
             />
           </div>
           <button
+            aria-label="create account"
             onClick={handleSubmit}
-            className="b-none py-[5px] px-3 cursor-pointer  bg-(--color-button)  text-(--color-button-text) self-center rounded-[20px] "
+            className="b-none py-[5px] px-3 cursor-pointer bg-(--color-button) text-(--color-button-text) self-center rounded-[20px]"
           >
             Create Account
           </button>
         </form>
-        {error && <div className="flex w-full justify-center text-[red]   ">{error}</div>}
+        {error && (
+          <div className="flex w-full justify-center text-[red]   ">
+            {error}
+          </div>
+        )}
       </div>
       <div className="flex flex-col bg-(--color-bg-secondary) gap-1 items-center text-(--color-text) w-full p-5 text-[16px]">
         <div className="text-[24px] flex justify-center">

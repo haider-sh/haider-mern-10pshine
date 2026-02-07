@@ -1,5 +1,4 @@
 import { useState, type MouseEvent } from "react";
-import "../index.css";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
 function PasswordReset() {
@@ -21,7 +20,7 @@ function PasswordReset() {
         setError("Passwords do not match.");
       } else {
         const response = await fetch(
-          `${import.meta.env.VITE_API_URL}/resetPassword`,
+          `localhost:8080/resetPassword`,
           {
             method: "POST",
             headers: {

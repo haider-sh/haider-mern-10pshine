@@ -31,7 +31,7 @@ function EditDialog({
         return;
       }
       setLoading(true);
-      let fetchStr = "${import.meta.env.VITE_API_URL}/notes/";
+      let fetchStr = "localhost:8080/notes/";
       let body: {
         note: {
           title: string;
@@ -42,7 +42,7 @@ function EditDialog({
       } = { note: { title, content, complete_by: new Date(date) } };
 
       if (note) {
-        fetchStr = `${import.meta.env.VITE_API_URL}/notes/edit/${note.id}`;
+        fetchStr = `localhost:8080/notes/edit/${note.id}`;
         body = { note: { ...body.note, is_completed: status } };
       }
 
@@ -94,6 +94,7 @@ function EditDialog({
           <div className="flex w-full justify-between items-center">
             <div className="flex basis-1/2 max-[400px]:basis-3/4 shrink-0 gap-2 items-center">
               <button
+                aria-label="close button"
                 onClick={() => setShowPopup(false)}
                 className="text-[20px] p-2 mr-2 justify-center flex rounded-full cursor-pointer hover:bg-(--color-accent-hover)"
               >

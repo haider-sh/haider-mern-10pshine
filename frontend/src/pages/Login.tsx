@@ -1,14 +1,13 @@
 import { useContext, useState, type MouseEvent } from "react";
-import "../index.css";
 import { Link, useNavigate } from "react-router-dom";
-import { AppContext } from "../AppContext.tsx";
+import { AppContext } from "../AppContext";
 import { MonitorCheck, X } from "lucide-react";
 
 function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const [emailAddress, setEmailAddress] = useState("sye*****.com");
+  const [emailAddress, setEmailAddress] = useState("");
   const [showPopup, setShowPopup] = useState(false);
 
   const { saveJwtToken, setLoggedIn, saveUser, setUser } =
@@ -23,7 +22,7 @@ function Login() {
       setError("All fields are required.");
     } else {
       setError("");
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/login`, {
+      const response = await fetch(`localhost:8080/login`, {
         method: "POST",
         headers: {
           Accept: "application/json",
@@ -52,7 +51,7 @@ function Login() {
       return;
     }
     setError("");
-    const response = await fetch(`${import.meta.env.VITE_API_URL}/sendEmail`, {
+    const response = await fetch(`localhost:8080/sendEmail`, {
       method: "POST",
       headers: {
         Accept: "application/json",
@@ -126,6 +125,7 @@ function Login() {
           </div>
           <div className="flex flex-col w-full items-center gap-5">
             <button
+              aria-label="login"
               onClick={handleLogin}
               className="b-none py-[5px] px-10 bg-(--color-button) text-(--color-button-text) cursor-pointer self-center rounded-[20px] "
             >

@@ -12,7 +12,7 @@ function Profile() {
     setShowSideBar,
     getToken,
   } = useContext(AppContext);
-  
+
   const [username, setUsername] = useState(user.username);
   const [email, setEmail] = useState(user.email);
   const [currPassword, setCurrPassword] = useState("");
@@ -42,8 +42,11 @@ function Profile() {
       setError("Please enter a valid email address.");
       return;
     }
-    
-    const response = await fetch(`${import.meta.env.VITE_API_URL}/update`, {
+    if (newPassword !== confirmPassword) {
+      setError("Passwords do not match.");
+      return;
+    }
+    const response = await fetch(`localhost:8080/update`, {
       headers: {
         Authorization: `Bearer ${getToken()}`,
         "Content-Type": "application/json",
@@ -123,6 +126,7 @@ function Profile() {
             </div>
           </div>
           <button
+            aria-label="changePassword"
             onClick={handleBtnClick}
             className="rounded-[15px] w-[180px] p-2 text-(--color-text) text-[18px] bg-(--color-bg-secondary) shadow-[0 2px 10px rgba(0, 0, 0, 0.2)] shadow-sm cursor-pointer hover:text-(--color-text-secondary)"
           >
@@ -141,6 +145,7 @@ function Profile() {
                     className="text-[16px] w-full outline-none border-b-1 border-dotted border-[gray]"
                     type="password"
                     value={currPassword}
+                    name="currPassword"
                     onChange={(e) => setCurrPassword(e.target.value)}
                   />
                 </div>
@@ -153,6 +158,7 @@ function Profile() {
                   <input
                     className="text-[16px] w-full outline-none border-b-1 border-dotted border-[gray]"
                     type="password"
+                    name="newPassword"
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                   />
@@ -168,6 +174,7 @@ function Profile() {
                   <input
                     className="text-[16px] w-full outline-none border-b-1 border-dotted border-[gray]"
                     type="password"
+                    name="confirmPassword"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                   />
@@ -176,6 +183,7 @@ function Profile() {
             </div>
           )}
           <button
+            aria-label="save"
             onClick={saveChanges}
             className="rounded-[15px] w-[80px] p-2 text-(--color-text) text-[18px] bg-(--color-bg-secondary) shadow-[0 2px 10px rgba(0, 0, 0, 0.2)] shadow-sm cursor-pointer hover:text-(--color-text-secondary)"
           >
@@ -185,6 +193,7 @@ function Profile() {
         </div>
       </div>
       <button
+        aria-label="logout"
         onClick={logUserOut}
         className="flex items-center box-border gap-3 rounded-[15px] w-[130px] justify-self-end p-2 text-(--color-text) text-[18px] bg-(--color-bg-secondary) shadow-[0 2px 10px rgba(0, 0, 0, 0.2)] shadow-sm cursor-pointer hover:text-(--color-text-secondary)"
       >
