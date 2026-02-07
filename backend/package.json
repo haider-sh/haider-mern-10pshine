@@ -7,7 +7,9 @@
   "type": "module",
   "main": "app.mjs",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "mocha --require ./tests/setup.js './tests/**/*.test.js' --timeout 10000 --exit",
+    "test:user": "mocha --require ./tests/setup.js './tests/user.test.js' --timeout 10000 --exit",
+    "test:note": "mocha --require ./tests/setup.js './tests/note.test.js' --timeout 10000 --exit",
     "dev": "node --watch app.mjs",
     "generate": "npx prisma generate",
     "migrate": "npx prisma migrate dev",
@@ -33,7 +35,10 @@
   "devDependencies": {
     "@faker-js/faker": "^9.9.0",
     "@fakerjs/faker": "^3.0.0",
+    "chai": "^6.2.2",
+    "mocha": "^11.7.5",
     "morgan": "^1.10.1",
-    "prisma": "^7.0.1"
+    "prisma": "^7.0.1",
+    "supertest": "^7.2.2"
   }
 }

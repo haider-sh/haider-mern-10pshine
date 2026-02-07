@@ -55,8 +55,6 @@ async function register(req, res, next) {
 async function login(req, res, next) {
     passport.authenticate("local", { session: false }, (err, user, info) => {
         if (err || !user) {
-            console.log(err);
-            console.log(user);
             return res.status(401).json({
                 success: false,
                 message: 'Invalid credentials.'

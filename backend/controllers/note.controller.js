@@ -74,7 +74,7 @@ async function updateNote(req, res) {
         const { note } = req.body;
         const { id } = req.params;
 
-        const updatedNote = await updateUserNote({ id, ...note });
+        const updatedNote = await updateUserNote({ id, ...note }, req.user.id);
 
         if (!updatedNote) {
             return res.status(400).json({
@@ -99,7 +99,7 @@ async function setNoteAsDone(req, res) {
     try {
         const { id } = req.params;
 
-        const note = await setUserNoteAsComplete(id);
+        const note = await setUserNoteAsComplete(id, req.user.id);
 
         if (!note) {
             return res.status(400).json({
@@ -113,6 +113,7 @@ async function setNoteAsDone(req, res) {
             note: parseNote(note)
         });
     } catch (error) {
+        console.log(error.message);
         return res.status(500).json({
             success: false,
             message: error.message
@@ -124,8 +125,7 @@ async function deleteNote(req, res) {
     try {
         const { id } = req.params;
 
-        const note = await deleteUserNote(id);
-
+        const note = await deleteUserNote(id, req.user.id);
         if (!note) {
             return res.status(400).json({
                 success: false,
