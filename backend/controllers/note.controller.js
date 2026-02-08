@@ -1,5 +1,6 @@
 import { createUserNote, deleteUserNote, getUserNotes, setUserNoteAsComplete, updateUserNote } from "../db/queries.js";
 import { v4 as uuidv4 } from "uuid";
+import pino from "../logger.js";
 
 function parseNote(note) {
     return {
@@ -17,7 +18,7 @@ function parseNote(note) {
     }
 };
 
-async function getNotes(req, res) {
+async function getNotes(req, res, next) {
     try {
         const { id } = req.user;
         const { search } = req.query
@@ -36,14 +37,12 @@ async function getNotes(req, res) {
             notes: notes.map(parseNote)
         });
     } catch (error) {
-        return res.status(500).json({
-            success: false,
-            message: error.message
-        });
+        pino.info(error.message);
+        next(error);
     }
 }
 
-async function createNote(req, res) {
+async function createNote(req, res, next) {
     try {
         const { note } = req.body;
         const { id } = req.user;
@@ -62,14 +61,12 @@ async function createNote(req, res) {
             note: parseNote(addedNote)
         });
     } catch (error) {
-        return res.status(500).json({
-            success: false,
-            message: error.message
-        });
+        pino.info(error.message);
+        next(error);
     }
 }
 
-async function updateNote(req, res) {
+async function updateNote(req, res, next) {
     try {
         const { note } = req.body;
         const { id } = req.params;
@@ -88,14 +85,12 @@ async function updateNote(req, res) {
             note: parseNote(updatedNote)
         });
     } catch (error) {
-        return res.status(500).json({
-            success: false,
-            message: error.message
-        });
+        pino.info(error.message);
+        next(error);
     }
 }
 
-async function setNoteAsDone(req, res) {
+async function setNoteAsDone(req, res, next) {
     try {
         const { id } = req.params;
 
@@ -113,15 +108,12 @@ async function setNoteAsDone(req, res) {
             note: parseNote(note)
         });
     } catch (error) {
-        console.log(error.message);
-        return res.status(500).json({
-            success: false,
-            message: error.message
-        });
+        pino.info(error.message);
+        next(error);
     }
 }
 
-async function deleteNote(req, res) {
+async function deleteNote(req, res, next) {
     try {
         const { id } = req.params;
 
@@ -137,10 +129,8 @@ async function deleteNote(req, res) {
             success: true
         });
     } catch (error) {
-        return res.status(500).json({
-            success: false,
-            message: error.message
-        });
+        pino.info(error.message);
+        next(error);
     }
 }
 
