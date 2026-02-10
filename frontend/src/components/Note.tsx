@@ -29,7 +29,7 @@ function Note({
 
   const deleteNote = async (id: string) => {
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/notes/delete/${id}`, {
+      const response = await fetch(`localhost:8080/notes/delete/${id}`, {
         headers: {
           Authorization: `Bearer ${getToken()}`,
         },
@@ -44,7 +44,6 @@ function Note({
       setNotes((prevNotes: NoteData[]) =>
         prevNotes.filter((note) => note.id !== id),
       );
-      console.log(notes);
     } catch (error) {
       console.error("Failed to delete note:", error);
     }
@@ -60,7 +59,7 @@ function Note({
   };
 
   return (
-    <div className="flex flex-col justify-between h-min max-h-[50vh] shrink-0 w-1/4 min-w-[250px] bg-(--color-bg-secondary) gap-3 p-3 rounded-[5px]">
+    <div className="flex flex-col justify-between h-min max-h-[50vh] shrink-0 w-1/4 min-w-[250px] bg-(--color-bg-secondary) gap-3 p-3 rounded-[5px] hover:scale-103">
       <div className="flex justify-between items-center">
         <div className="flex text-[14px] text-(--color-text-secondary) ">
           Due: {format(note.due_date, "P")}
@@ -81,15 +80,15 @@ function Note({
         }}
       ></div>
       <div className="flex w-full items-center gap-3 justify-end">
-        <div className="cursor-pointer" onClick={editNote}>
+        <button aria-label="edit button" className="cursor-pointer" onClick={editNote}>
           <Pencil size="20" />
-        </div>
-        <div className="cursor-pointer" onClick={viewNote}>
+        </button>
+        <button aria-label="view button" className="cursor-pointer" onClick={viewNote}>
           <Eye size="20" />
-        </div>
-        <div className="cursor-pointer">
-          <Trash2 size="20" onClick={() => deleteNote(note.id)} />
-        </div>
+        </button>
+        <button aria-label="delete button" className="cursor-pointer" onClick={() => deleteNote(note.id)}>
+          <Trash2 size="20" />
+        </button>
       </div>
     </div>
   );

@@ -28,7 +28,7 @@ function Home() {
   useEffect(() => {
     const fetchNotes = async () => {
       try {
-        const response = await fetch(`${import.meta.env.VITE_API_URL}/notes`, {
+        const response = await fetch(`localhost:8080/notes`, {
           headers: {
             Authorization: `Bearer ${getToken()}`,
           },
@@ -56,7 +56,7 @@ function Home() {
       }
 
       const response = await fetch(
-        `${import.meta.env.VITE_API_URL}/notes?search=${search}`,
+        `localhost:8080/notes?search=${search}`,
         {
           headers: {
             Authorization: `Bearer ${getToken()}`,
@@ -120,6 +120,7 @@ function Home() {
         <div className="flex w-full p-5 justify-between">
           <div className="font-bold text-[24px]">Your Notes</div>
           <button
+          aria-label="create note"
             onClick={() => {
               setNote(null);
               setShowPopup(true);

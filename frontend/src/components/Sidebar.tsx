@@ -13,12 +13,13 @@ function Sidebar() {
         <div className="flex justify-center items-center gap-3 w-full p-5 text-[26px] text-(--color-text)">
           <div className="flex justify-center">QuickNote</div>
           <img className="w-[30px] flex" src="/icon.png" alt="QuickNote icon" />
-          <div
+          <button
             className={`${showSideBar ? "max-[500px]:flex" : "hidden"}`}
+            aria-label="menu button"
             onClick={() => setShowSideBar(!showSideBar)}
           >
             <Menu color="gray" size="30" />
-          </div>
+          </button>
         </div>
         <div className="w-full h-[1px] bg-(--color-border) "></div>
         <div className="flex flex-col items-center">
