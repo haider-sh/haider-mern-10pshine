@@ -22,7 +22,6 @@ async function seedDatabase() {
                 id: uuidv4(),
                 username: "john_doe",
                 password: hashedPassword1,
-                secret: ""
             }
         });
 
@@ -30,37 +29,37 @@ async function seedDatabase() {
             data: [
                 {
                     id: uuidv4(),
-                    user_id: "9a66caca-0a3b-4589-b850-39c5680b15ab",
+                    user_id: "312f16c3-6303-4845-8d4a-b3298b13d16d",
                     title: "Grocery Shopping",
                     content: "Buy milk, eggs, bread, and vegetables for the week",
-                    status: "PENDING",
+                    is_completed: true,
                     complete_by: new Date("2025-01-15"),
                     is_deleted: false
                 },
                 {
                     id: uuidv4(),
-                    user_id: "9a66caca-0a3b-4589-b850-39c5680b15ab",
+                    user_id: "312f16c3-6303-4845-8d4a-b3298b13d16d",
                     title: "Finish Project Report",
                     content: "Complete the quarterly analysis report and submit to manager",
-                    status: "COMPLETED",
+                    is_completed: false,
                     complete_by: new Date("2025-01-10"),
                     is_deleted: false
                 },
                 {
                     id: uuidv4(),
-                    user_id: "9a66caca-0a3b-4589-b850-39c5680b15ab",
+                    user_id: "312f16c3-6303-4845-8d4a-b3298b13d16d",
                     title: "Doctor Appointment",
                     content: "Annual checkup at 3 PM - bring insurance card",
-                    status: "OVERDUE",
+                    is_completed: true,
                     complete_by: new Date("2025-01-05"),
                     is_deleted: false
                 },
                 {
                     id: uuidv4(),
-                    user_id: "9a66caca-0a3b-4589-b850-39c5680b15ab",
+                    user_id: "312f16c3-6303-4845-8d4a-b3298b13d16d",
                     title: "Learn React Hooks",
                     content: "Watch tutorial series on advanced React hooks patterns",
-                    status: "PENDING",
+                    is_completed: false,
                     complete_by: new Date("2025-01-20"),
                     is_deleted: false
                 }
@@ -75,7 +74,7 @@ async function seedDatabase() {
                     user_id: user1.id,
                     title: "Book Flight Tickets",
                     content: "Book round-trip tickets to New York for conference",
-                    status: "PENDING",
+                    is_completed: false,
                     complete_by: new Date("2025-01-18"),
                     is_deleted: false
                 },
@@ -84,7 +83,7 @@ async function seedDatabase() {
                     user_id: user1.id,
                     title: "Prepare Presentation",
                     content: "Create slides for client meeting on product features",
-                    status: "COMPLETED",
+                    is_completed: false,
                     complete_by: new Date("2025-01-08"),
                     is_deleted: false
                 },
@@ -93,7 +92,7 @@ async function seedDatabase() {
                     user_id: user1.id,
                     title: "Old Note to Delete",
                     content: "This note is marked as deleted",
-                    status: "PENDING",
+                    is_completed: true,
                     complete_by: new Date("2025-01-12"),
                     is_deleted: true
                 }

@@ -6,6 +6,7 @@ import { body, validationResult } from "express-validator";
 import { changeUserInfo, createNewUser, getUserById, getUserByUsername, updateUserPassword, } from "../db/queries.js";
 import { v4 as uuidv4 } from "uuid";
 import { transporter } from "../config/gmail.config.js";
+import pino from "../logger.js";
 
 dotenv.config("../.env");
 
@@ -45,6 +46,7 @@ async function register(req, res, next) {
             message: "User created."
         });
     } catch (err) {
+        pino.info(err.message);
         return res.status(500).json({
             success: false,
             message: err.message
@@ -55,8 +57,7 @@ async function register(req, res, next) {
 async function login(req, res, next) {
     passport.authenticate("local", { session: false }, (err, user, info) => {
         if (err || !user) {
-            console.log(err);
-            console.log(user);
+            pino.info(err);
             return res.status(401).json({
                 success: false,
                 message: 'Invalid credentials.'
@@ -78,7 +79,7 @@ async function login(req, res, next) {
     })(req, res, next);
 }
 
-async function sendResetPasswordEmail(req, res) {
+async function sendResetPasswordEmail(req, res, next) {
     try {
         const { username } = req.body;
         const user = await getUserByUsername(username);
@@ -106,15 +107,12 @@ async function sendResetPasswordEmail(req, res) {
             email: `${user.email.substring(0, 5)}*****@****.com`
         });
     } catch (error) {
-        console.log(error);
-        return res.status(500).json({
-            success: false,
-            message: error.message
-        });
+        pino.info(error);
+        next(error);
     }
 }
 
-async function resetPassword(req, res) {
+async function resetPassword(req, res, next) {
     try {
         const { id } = req.user;
         const { newPassword } = req.body;
@@ -134,14 +132,12 @@ async function resetPassword(req, res) {
             success: true,
         });
     } catch (error) {
-        return res.status(500).json({
-            success: false,
-            message: error.message
-        });
+        pino.info(error.message);
+        next(error);
     }
 }
 
-async function updateAccountInfo(req, res) {
+async function updateAccountInfo(req, res, next) {
     try {
         let { username, email, currPassword, newPassword, confirmPassword } = req.body;
         let { id } = req.user;
@@ -184,10 +180,8 @@ async function updateAccountInfo(req, res) {
             user: { id: result.id, email: result.email, username: result.username }
         });
     } catch (e) {
-        return res.status(500).json({
-            success: false,
-            message: e.message
-        });
+        pino.info(e.message);
+        next(e);
     }
 }
 

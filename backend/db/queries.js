@@ -125,13 +125,14 @@ async function createUserNote(note) {
     return addedNote;
 }
 
-async function updateUserNote(note) {
+async function updateUserNote(note, user_id) {
     const updatedNote = await prisma.note.update({
         data: {
             ...note
         },
         where: {
-            id: note.id
+            id: note.id,
+            user_id
         },
         include: {
             author: {
@@ -146,13 +147,14 @@ async function updateUserNote(note) {
     return updatedNote;
 }
 
-async function setUserNoteAsComplete(id) {
+async function setUserNoteAsComplete(id, user_id) {
     const note = await prisma.note.update({
         data: {
-            status: "COMPLETED"
+            is_completed: true
         },
         where: {
-            id
+            id,
+            user_id
         },
         include: {
             author: {
@@ -167,13 +169,14 @@ async function setUserNoteAsComplete(id) {
     return note;
 }
 
-async function deleteUserNote(id) {
+async function deleteUserNote(id, user_id) {
     const note = await prisma.note.update({
         data: {
             is_deleted: true
         },
         where: {
-            id
+            id,
+            user_id
         }
     });
 
