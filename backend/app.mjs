@@ -28,7 +28,7 @@ app.get("/", (req, res, next) => {
 });
 
 app.listen(PORT, () => {
-    pino.info("Server listening on 8080.");
+    pino.info(`Server listening on ${PORT}.`);
 });
 
 app.use((err, req, res, next) => {

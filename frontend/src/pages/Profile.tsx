@@ -46,7 +46,7 @@ function Profile() {
       setError("Passwords do not match.");
       return;
     }
-    const response = await fetch(`localhost:8080/update`, {
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/update`, {
       headers: {
         Authorization: `Bearer ${getToken()}`,
         "Content-Type": "application/json",

@@ -22,7 +22,7 @@ function Login() {
       setError("All fields are required.");
     } else {
       setError("");
-      const response = await fetch(`localhost:8080/login`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/login`, {
         method: "POST",
         headers: {
           Accept: "application/json",
@@ -51,7 +51,7 @@ function Login() {
       return;
     }
     setError("");
-    const response = await fetch(`localhost:8080/sendEmail`, {
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/sendEmail`, {
       method: "POST",
       headers: {
         Accept: "application/json",

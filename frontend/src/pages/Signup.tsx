@@ -21,8 +21,7 @@ function Signup() {
       setError("Passwords do not match.");
     } else {
       setError("");
-
-      const response = await fetch(`localhost:8080/signup`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/signup`, {
         method: "POST",
         headers: {
           Accept: "application/json",

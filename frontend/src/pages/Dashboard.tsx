@@ -28,7 +28,7 @@ function Home() {
   useEffect(() => {
     const fetchNotes = async () => {
       try {
-        const response = await fetch(`localhost:8080/notes`, {
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/notes`, {
           headers: {
             Authorization: `Bearer ${getToken()}`,
           },
@@ -56,7 +56,7 @@ function Home() {
       }
 
       const response = await fetch(
-        `localhost:8080/notes?search=${search}`,
+        `${import.meta.env.VITE_API_URL}/notes?search=${search}`,
         {
           headers: {
             Authorization: `Bearer ${getToken()}`,

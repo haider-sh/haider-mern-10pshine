@@ -29,7 +29,7 @@ function Note({
 
   const deleteNote = async (id: string) => {
     try {
-      const response = await fetch(`localhost:8080/notes/delete/${id}`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/notes/delete/${id}`, {
         headers: {
           Authorization: `Bearer ${getToken()}`,
         },
