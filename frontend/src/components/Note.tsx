@@ -1,7 +1,7 @@
 import { Eye, Pencil, Trash2 } from "lucide-react";
 import { compareAsc, format } from "date-fns";
 import type { NoteData } from "../types.ts";
-import { useContext } from "react";
+import { useState, useEffect, useContext } from "react";
 import { AppContext } from "../AppContext.tsx";
 
 function Note({
@@ -58,14 +58,24 @@ function Note({
     return status === 1 ? "OVERDUE" : "PENDING";
   };
 
+  const statusText = note.is_completed ? "COMPLETED" : calculateStatus(note.due_date);
+  
+  let statusColor = "bg-green-500"; 
+  
+  if (statusText === "PENDING") {
+    statusColor = "bg-yellow-500";
+  } else if (statusText === "OVERDUE") {
+    statusColor = "bg-red-500";
+  }
+
   return (
     <div className="flex flex-col justify-between h-min max-h-[50vh] shrink-0 w-1/4 min-w-[250px] bg-(--color-bg-secondary) gap-3 p-3 rounded-[5px] hover:scale-103">
       <div className="flex justify-between items-center">
         <div className="flex text-[14px] text-(--color-text-secondary) ">
           Due: {format(note.due_date, "P")}
         </div>
-        <div className="flex rounded-full px-2 text-[12px] bg-[green] ">
-          {note.is_completed ? "COMPLETED" : calculateStatus(note.due_date)}
+        <div className={`flex rounded-full px-2 text-[12px] ${statusColor}`}>
+          {statusText}
         </div>
       </div>
       <div className="flex w-full font-bold text-[20px]">
