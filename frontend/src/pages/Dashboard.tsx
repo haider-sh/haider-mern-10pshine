@@ -25,6 +25,19 @@ function Home() {
   const [showNotePopup, setShowNotePopup] = useState(false);
   const [showButton, setShowButton] = useState(false);
 
+  const logOutRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    function handleLogout(event: MouseEvent) {
+      if (logOutRef.current && !logOutRef.current.contains(event.target as Node)) {
+        setShowButton(false);
+      }
+    }
+    document.addEventListener("mousedown", handleLogout);
+    return (() => {
+      document.removeEventListener("mousedown", handleLogout);
+    })
+  }, []);
+
   useEffect(() => {
     const fetchNotes = async () => {
       try {
@@ -80,7 +93,7 @@ function Home() {
   function handleClick() {
     inputRef.current?.focus();
   }
-  
+
   return (
     <div className="flex flex-col items-center w-full h-full text-(--color-text) ">
       {showPopup && <EditDialog note={note} setShowPopup={setShowPopup} />}
@@ -96,7 +109,7 @@ function Home() {
             <Menu color="gray" size="30" />
           </div>
           <button onClick={handleClick} className="cursor-pointer">
-            <Search color="gray"/>
+            <Search color="gray" />
           </button>
           <input
             type="text"
@@ -116,20 +129,22 @@ function Home() {
             {user.username}
           </div>
         </button>
-        {showButton && (
-          <button
-            onClick={logUserOut}
-            className="flex justify-center w-[120px] border-1 border-(--color-border) text-(--color-text) absolute top-12 bg-(--color-bg-secondary) hover:bg-(--color-accent-hover) cursor-pointer p-3 right-1"
-          >
-            Log out
-          </button>
-        )}
+        <div ref={logOutRef}>
+          {showButton && (
+            <button
+              onClick={logUserOut}
+              className="flex justify-center w-[120px] border-1 border-(--color-border) text-(--color-text) absolute top-12 bg-(--color-bg-secondary) hover:bg-(--color-accent-hover) cursor-pointer p-3 right-1"
+            >
+              Log out
+            </button>
+          )}
+        </div>
       </div>
       <div className="flex w-full h-full flex-col overflow-y-auto ">
         <div className="flex w-full p-5 justify-between">
           <div className="font-bold text-[24px]">Your Notes</div>
           <button
-          aria-label="create note"
+            aria-label="create note"
             onClick={() => {
               setNote(null);
               setShowPopup(true);
