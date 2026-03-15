@@ -3,6 +3,7 @@ import { compareAsc, format } from "date-fns";
 import type { NoteData } from "../types.ts";
 import { useState, useEffect, useContext } from "react";
 import { AppContext } from "../AppContext.tsx";
+import DeleteNote from "./DeleteNote.tsx";
 
 function Note({
   note,
@@ -26,6 +27,14 @@ function Note({
     setShowNotePopup(true);
     setNote(note);
   };
+
+  const [delPopup, setDelPopup] = useState(false);
+  const [delID, setDelID] = useState<string | null>(null);
+
+  function handleDelete(id: string) {
+    setDelID(id);
+    setDelPopup(true);
+  }
 
   const deleteNote = async (id: string) => {
     try {
@@ -59,9 +68,9 @@ function Note({
   };
 
   const statusText = note.is_completed ? "COMPLETED" : calculateStatus(note.due_date);
-  
-  let statusColor = "bg-green-500"; 
-  
+
+  let statusColor = "bg-green-500";
+
   if (statusText === "PENDING") {
     statusColor = "bg-yellow-500";
   } else if (statusText === "OVERDUE") {
@@ -96,9 +105,26 @@ function Note({
         <button aria-label="view button" className="cursor-pointer" onClick={viewNote}>
           <Eye size="20" />
         </button>
-        <button aria-label="delete button" className="cursor-pointer" onClick={() => deleteNote(note.id)}>
+        <button aria-label="delete button" className="cursor-pointer" onClick={() => handleDelete(note.id)}>
           <Trash2 size="20" />
         </button>
+        {
+          delPopup && (
+            <DeleteNote
+              onConfirm={
+                () => {
+                  if (delID) { deleteNote(delID) }
+                  setDelPopup(false);
+                }
+              }
+              onCancel={
+                () => {
+                  setDelPopup(false);
+                }
+              }
+            ></DeleteNote>
+          )
+        }
       </div>
     </div>
   );
