@@ -1,6 +1,6 @@
 import { CirclePlus, CircleUserRound, Menu, Search } from "lucide-react";
 import Note from "../components/Note";
-import { useContext, useState, type KeyboardEvent } from "react";
+import { useContext, useState, useRef, type KeyboardEvent } from "react";
 import { AppContext } from "../AppContext";
 import type { NoteData } from "../types";
 import EditDialog from "../components/EditDialog";
@@ -75,6 +75,12 @@ function Home() {
       console.error("Failed to fetch notes:", error);
     }
   };
+
+  const inputRef = useRef<HTMLInputElement>(null);
+  function handleClick() {
+    inputRef.current?.focus();
+  }
+  
   return (
     <div className="flex flex-col items-center w-full h-full text-(--color-text) ">
       {showPopup && <EditDialog note={note} setShowPopup={setShowPopup} />}
@@ -89,13 +95,16 @@ function Home() {
           >
             <Menu color="gray" size="30" />
           </div>
-          <Search color="gray" />
+          <button onClick={handleClick} className="cursor-pointer">
+            <Search color="gray"/>
+          </button>
           <input
             type="text"
             className=" border-none w-full outline-none "
             placeholder="Search"
             onChange={(e) => setSearch(e.target.value)}
             onKeyUp={searchNotes}
+            ref={inputRef}
           />
         </div>
         <button
