@@ -1,15 +1,32 @@
 import { createContext } from "react";
+import type { NoteData, User } from "./types";
 
-export const AppContext = createContext({
-  saveUser: (user: { id: string; username: string }) => undefined,
-  user: { id: "", username: "" },
-  setUser: (user: { id: string; username: string }) => {},
-  saveJwtToken: (token: string) => undefined,
+type AppContextValue = {
+  saveUser: (user: User) => void;
+  user: User;
+  setUser: (user: User) => void;
+  saveJwtToken: (token: string) => void;
+  loggedIn: boolean;
+  setLoggedIn: (loggedIn: boolean) => void;
+  logUserOut: () => void;
+  notes: NoteData[];
+  setNotes: React.Dispatch<React.SetStateAction<NoteData[]>>;
+  showSideBar: boolean;
+  setShowSideBar: (status: boolean) => void;
+  getToken: () => string | null;
+};
+
+export const AppContext = createContext<AppContextValue>({
+  saveUser: () => undefined,
+  user: { id: "", username: "", email: "" },
+  setUser: () => {},
+  saveJwtToken: () => undefined,
   loggedIn: false,
-  setLoggedIn: (loggedIn: boolean) => {},
+  setLoggedIn: () => {},
   logUserOut: () => {},
   notes: [],
-  setNotes: (notes: []) => {},
+  setNotes: () => {},
   showSideBar: false,
-  setShowSideBar: (status: boolean) => {}
+  setShowSideBar: () => {},
+  getToken: () => "",
 });

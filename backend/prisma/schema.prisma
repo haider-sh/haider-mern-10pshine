@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id         String   @id
+  username   String   @unique
+  password   String
+  created_at DateTime @default(now())
+  email      String   @default("")
+  notes      Note[]
+}
+
+model Note {
+  id           String   @id
+  user_id      String
+  content      String
+  title        String
+  is_completed Boolean  @default(false)
+  is_deleted   Boolean  @default(false)
+  complete_by  DateTime @default(now())
+  created_at   DateTime @default(now())
+  updated_at   DateTime @default(now()) @updatedAt
+
+  author User @relation(fields: [user_id], references: [id])
+}
